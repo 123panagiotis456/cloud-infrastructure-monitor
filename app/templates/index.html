@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Cloud Infrastructure Monitor</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <main class="container">
+
+        <header class="header">
+            <div>
+                <h1>Cloud Infrastructure Monitor</h1>
+                <p>Real-time system monitoring dashboard</p>
+            </div>
+
+            <span id="status" class="status">
+                Connecting...
+            </span>
+        </header>
+
+        <section class="metrics-grid">
+
+            <div class="metric-card">
+                <h2>CPU Usage</h2>
+                <div class="metric-value" id="cpu">--%</div>
+                <div class="progress">
+                    <div id="cpu-bar" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <h2>RAM Usage</h2>
+                <div class="metric-value" id="ram">--%</div>
+                <div class="progress">
+                    <div id="ram-bar" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <h2>Disk Usage</h2>
+                <div class="metric-value" id="disk">--%</div>
+                <div class="progress">
+                    <div id="disk-bar" class="progress-fill"></div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="chart-card">
+            <h2>CPU Usage History</h2>
+            <canvas id="cpu-chart"
+                    width="900" height="280"></canvas>
+        </section>
+
+        <section class="info-card">
+            <h2>System Information</h2>
+
+            <p>
+                Uptime:
+                <strong id="uptime">--</strong>
+            </p>
+
+            <p>
+                Last update:
+                <strong id="last-update">--</strong>
+            </p>
+        </section>
+
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
