@@ -13,7 +13,7 @@ A small cloud infrastructure monitoring project built with **Python, FastAPI, ps
 - Dockerized application, exposed on container port `8000`.
 - Deployment experience with **Azure Container Registry (ACR)** and **Azure Container Apps (ACA)**.
 - Microsoft Entra ID authentication configured on the existing Azure Container App deployment (outside the current Terraform configuration).
-- Initial Terraform definitions for Azure Resource Group, Container Registry, User-Assigned Managed Identity, AcrPull role assignment, and Log Analytics Workspace.
+- Initial Terraform definitions for Azure Resource Group, Container Registry, User-Assigned Managed Identity, AcrPull role assignment, Log Analytics Workspace, and a draft Container Apps Environment resource.
 
 ## Architecture
 
@@ -117,7 +117,7 @@ The existing deployment uses:
 - **Log Analytics** for operational logs.
 - **Microsoft Entra ID** for access control to the deployed web app.
 
-Terraform files in `terraform/` currently describe **previously provisioned** resources. They were being imported into Terraform state rather than created from scratch. The **Container Apps Environment and Container App** are not yet represented in this Terraform code, and an unresolved configuration difference remains for the Log Analytics Workspace.
+Terraform files in `terraform/` currently describe **previously provisioned** resources. Existing resources are being imported into Terraform state rather than created from scratch. The **Container Apps Environment definition is prepared but not yet imported or reconciled**; the **Container App** is not yet represented. An unresolved configuration difference also remains for the Log Analytics Workspace.
 
 **Do not run `terraform apply` against an Azure subscription without reviewing the full plan.** Terraform state is intentionally not committed; cloning this repository does not reproduce the original state or deploy the full cloud system. You will need your **own Azure subscription, authentication, and environment-specific configuration** before adopting or extending the infrastructure. Azure services may incur charges.
 
@@ -138,7 +138,7 @@ Also, the `/health` endpoint currently reports application process availability,
 
 ## Next steps
 
-- Complete Terraform adoption for the Container Apps Environment and Container App.
+- Import and reconcile the existing Container Apps Environment, then define and import the Container App.
 - Reconcile Terraform plans without changing existing cloud resources unintentionally.
 - Add automated tests, GitHub Actions CI/CD, and optional Kubernetes experimentation.
 - Improve the accuracy and scope of container-aware metrics.
