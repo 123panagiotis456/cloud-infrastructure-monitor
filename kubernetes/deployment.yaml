@@ -1,0 +1,42 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: cloud-monitor
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: cloud-monitor
+
+  template:
+    metadata:
+      labels:
+        app: cloud-monitor
+
+    spec:
+      containers:
+        - name: cloud-monitor
+          image: cloud-monitor:v2
+          imagePullPolicy: Never
+
+          ports:
+            - containerPort: 8000
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 3
+            periodSeconds: 10
+
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "512Mi"

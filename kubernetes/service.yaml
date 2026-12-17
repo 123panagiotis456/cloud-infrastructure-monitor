@@ -1,0 +1,17 @@
+
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: cloud-monitor-service
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: cloud-monitor
+
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
