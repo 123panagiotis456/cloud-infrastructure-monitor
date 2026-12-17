@@ -15,4 +15,3 @@ resource "azurerm_container_app_environment" "cloud_monitor" {
     prevent_destroy = true
   }
 }
-

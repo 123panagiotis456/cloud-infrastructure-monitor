@@ -73,4 +73,3 @@ resource "azurerm_container_app" "cloud_monitor" {
 
 
 }
-
